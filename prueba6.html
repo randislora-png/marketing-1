@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rincón de las Empanadas | Sabor Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff6b00;
+            --primary-dark: #e55a00;
+            --secondary: #25D366;
+            --bg: #fdf8f5;
+            --text: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #ff8c33);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 40px;
+            padding: 0 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        /* Grid del Menú */
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .precio {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Controles de cantidad */
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="number"] {
+            width: 50px;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 10px rgba(229, 90, 0, 0.3);
+        }
+
+        /* Sección de Pedido */
+        #pedido {
+            margin-top: 50px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary);
+        }
+
+        .detalle-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ddd;
+            padding: 10px 0;
+        }
+
+        .total-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 10px;
+        }
+
+        .total-label { font-size: 1.2rem; font-weight: 400; }
+        .total-price { font-size: 2rem; color: var(--primary); font-weight: 700; }
+
+        .btn-whatsapp {
+            background: var(--secondary);
+            margin-top: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1eb956;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥟 El Rincón de las Empanadas</h1>
+    <p>¡El sabor auténtico en cada bocado!</p>
+</header>
+
+<div class="container">
+    <h2>Nuestro Menú</h2>
+
+    <div class="menu">
+        <div class="card">
+            <h3>Pollo</h3>
+            <span class="precio">$2.00</span>
+            <div class="controls">
+                <input id="pollo" type="number" min="0" value="0">
+            </div>
+            <button onclick="agregarPedido()">Actualizar Pedido</button>
+        </div>
+
+        <div class="card">
+            <h3>Queso</h3>
+            <span class="precio">$2.00</span>
+            <div class="controls">
+                <input id="queso" type="number" min="0" value="0">
+            </div>
+            <button onclick="agregarPedido()">Actualizar Pedido</button>
+        </div>
+
+        <div class="card">
+            <h3>Res</h3>
+            <span class="precio">$2.00</span>
+            <div class="controls">
+                <input id="res" type="number" min="0" value="0">
+            </div>
+            <button onclick="agregarPedido()">Actualizar Pedido</button>
+        </div>
+
+        <div class="card">
+            <h3>Pizza</h3>
+            <span class="precio">$2.50</span>
+            <div class="controls">
+                <input id="pizza" type="number" min="0" value="0">
+            </div>
+            <button onclick="agregarPedido()">Actualizar Pedido</button>
+        </div>
+    </div>
+
+    <div id="pedido">
+        <h2>🛒 Resumen de Compra</h2>
+        <div id="detalle">
+            <p style="text-align: center; color: #999;">Tu carrito está vacío</p>
+        </div>
+
+        <div class="total-container">
+            <span class="total-label">Total a pagar:</span>
+            <span class="total-price">$<span id="total">0.00</span></span>
+        </div>
+
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+            Confirmar por WhatsApp
+        </button>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 El Rincón de las Empanadas - San Cristóbal
+</footer>
+
+<script>
+function agregarPedido(){
+    const items = [
+        { id: "pollo", nombre: "Pollo", precio: 2 },
+        { id: "queso", nombre: "Queso", precio: 2 },
+        { id: "res", nombre: "Res", precio: 2 },
+        { id: "pizza", nombre: "Pizza", precio: 2.5 }
+    ];
+
+    let total = 0;
+    let html = "";
+    let hayProductos = false;
+
+    items.forEach(item => {
+        let cant = parseInt(document.getElementById(item.id).value) || 0;
+        if(cant > 0){
+            let subtotal = cant * item.precio;
+            total += subtotal;
+            html += `
+                <div class="detalle-item">
+                    <span>${cant}x Empanada de ${item.nombre}</span>
+                    <span>$${subtotal.toFixed(2)}</span>
+                </div>`;
+            hayProductos = true;
+        }
+    });
+
+    if(!hayProductos) {
+        document.getElementById("detalle").innerHTML = '<p style="text-align: center; color: #999;">Tu carrito está vacío</p>';
+    } else {
+        document.getElementById("detalle").innerHTML = html;
+    }
+    
+    document.getElementById("total").innerText = total.toFixed(2);
+}
+
+function enviarWhatsApp(){
+    const total = document.getElementById("total").innerText;
+    if(total == "0.00") {
+        alert("Por favor, agrega al menos una empanada.");
+        return;
+    }
+
+    // Obtenemos el texto limpio del detalle
+    let lineas = [];
+    const items = document.querySelectorAll('.detalle-item');
+    items.forEach(item => {
+        lineas.push(item.innerText.replace('\n', ': '));
+    });
+
+    let mensaje = "¡Hola! Quisiera realizar el siguiente pedido:%0A%0A";
+    mensaje += lineas.join("%0A");
+    mensaje += "%0A%0A*Total a pagar: $" + total + "*";
+
+    // Número solicitado: 000 000 0000
+    window.open("https://wa.me/0000000000?text=" + mensaje);
+}
+</script>
+
+</body>
+</html>
